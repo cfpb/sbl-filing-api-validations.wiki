@@ -15,4 +15,7 @@ sequenceDiagram
     validator-job->>s3: write result pqs and .done_res
     s3->>cfpb-regtech-dev-res-aggregate: sqs message
     sqs-res-poller->>cfpb-regtech-dev-res-aggregate: pull message
+    sqs-res-poller->>s3: scan _res parquets
+    sqs-res-poller->>sqs-res-poller: translate to report and json formats
     sqs-res-poller->>s3: write report csv
+    sqs-res-poller->>database: store validation results in submission
